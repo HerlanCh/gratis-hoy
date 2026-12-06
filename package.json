@@ -1,0 +1,13 @@
+{
+  "name": "juegos-gratis-hoy",
+  "version": "1.0.0",
+  "description": "Tablero personal con los juegos gratis de hoy en todas las tiendas.",
+  "main": "server.js",
+  "private": true,
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

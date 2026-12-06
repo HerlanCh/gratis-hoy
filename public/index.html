@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#C42420">
+  <title>Juegos gratis hoy</title>
+  <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23C42420'/%3E%3Cpath d='M8 11h16v3a2 2 0 0 0 0 4v3H8v-3a2 2 0 0 0 0-4z' fill='%23fff'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/apple-touch-180.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Gratis hoy">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="description" content="Los juegos gratis de hoy en todas las tiendas: para siempre o temporales, cuánto queda y dónde reclamarlos.">
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-scissors" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.1 8.1 20 20M8.1 15.9 20 4M14.5 12h.01"/></symbol>
+      <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+      <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.4-5.7L20 8.5M20 4v4.5h-4.5"/></symbol>
+      <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 9a6 6 0 1 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9M10 20a2 2 0 0 0 4 0"/></symbol>
+      <symbol id="i-today" viewBox="0 0 24 24"><path d="M3 7.5h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4z"/><path d="M15 7.5v10" stroke-dasharray="2 2"/></symbol>
+      <symbol id="i-timeline" viewBox="0 0 24 24"><path d="M3 5h18M3 19h18M6 9.5h8M10 14.5h9"/><path d="M12 3v18" stroke-dasharray="2 2.5"/></symbol>
+      <symbol id="i-pad" viewBox="0 0 24 24"><path d="M7 7h10a4 4 0 0 1 4 4v3.5a3 3 0 0 1-5.3 2L14.5 15h-5l-1.2 1.5A3 3 0 0 1 3 14.5V11a4 4 0 0 1 4-4M7.5 10v3M6 11.5h3M16 10.5h.01M17.5 12.5h.01"/></symbol>
+      <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M4 6.5h13a3 3 0 0 1 3 3v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zM4 6.5 15 3.5v3M16 13.5h.01"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+      <symbol id="i-forever" viewBox="0 0 24 24"><path d="M12 12c-2-2.7-3.5-4-5.5-4a4 4 0 0 0 0 8c2 0 3.5-1.3 5.5-4s3.5-4 5.5-4a4 4 0 0 1 0 8c-2 0-3.5-1.3-5.5-4"/></symbol>
+      <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></symbol>
+      <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9.5 6 6 6-6"/></symbol>
+      <symbol id="i-x"viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+      <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4 2.8 19.5h18.4zM12 10v4M12 17h.01"/></symbol>
+    </defs>
+  </svg>
+
+  <div class="app">
+    <aside class="rail" aria-label="Navegación y filtros">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"><svg><use href="#i-scissors"/></svg></span>
+        <span class="brand-name">Gratis<b>hoy</b></span>
+      </div>
+
+      <nav class="views" aria-label="Vistas">
+        <a href="#hoy" data-view="hoy"><svg><use href="#i-today"/></svg><span>Hoy</span><em data-count="hoy"></em></a>
+        <a href="#linea" data-view="linea"><svg><use href="#i-timeline"/></svg><span>Línea de tiempo</span></a>
+        <a href="#f2p" data-view="f2p"><svg><use href="#i-pad"/></svg><span>Free-to-play</span></a>
+        <a href="#cuponera" data-view="cuponera"><svg><use href="#i-wallet"/></svg><span>Mi cuponera</span><em data-count="mine"></em></a>
+      </nav>
+
+      <section class="stores" aria-labelledby="stores-h">
+        <div class="stores-head">
+          <h2 id="stores-h">Tiendas</h2>
+          <button type="button" class="link-btn" id="stores-all" hidden>Ver todas</button>
+        </div>
+        <div class="store-list" id="store-list" role="group" aria-label="Filtrar por tienda"></div>
+      </section>
+
+      <div class="rail-foot">
+        <button type="button" class="notify-btn" id="notify-btn" aria-pressed="false">
+          <svg><use href="#i-bell"/></svg><span>Activar avisos</span>
+        </button>
+        <p class="updated" id="updated" aria-live="polite"></p>
+      </div>
+    </aside>
+
+    <main class="work" id="main">
+      <!-- HOY -->
+      <section class="view" id="view-hoy" data-view="hoy" aria-labelledby="hoy-h">
+        <header class="work-head">
+          <h1 id="hoy-h" class="headline">Buscando juegos gratis…</h1>
+          <p class="subline" id="hoy-sub"></p>
+        </header>
+
+        <div class="toolbar" role="search">
+          <label class="search">
+            <svg aria-hidden="true"><use href="#i-search"/></svg>
+            <span class="sr-only">Buscar juego</span>
+            <input type="search" id="q" placeholder="Buscar juego" autocomplete="off">
+          </label>
+          <div class="seg" role="radiogroup" aria-label="Tipo de oferta" id="kind-seg">
+            <button type="button" role="radio" data-kind="all">Todas</button>
+            <button type="button" role="radio" data-kind="keep">Para siempre</button>
+            <button type="button" role="radio" data-kind="temp">Temporales</button>
+          </div>
+          <label class="select">
+            <span class="sr-only">Ordenar</span>
+            <select id="sort">
+              <option value="ending">Termina antes</option>
+              <option value="worth">Más valor</option>
+              <option value="new">Más nuevos</option>
+              <option value="popular">Más reclamados</option>
+            </select>
+          </label>
+          <span class="updated-inline" id="updated-inline"></span>
+          <button type="button" class="icon-btn" id="refresh" title="Actualizar ahora" aria-label="Actualizar ahora">
+            <svg><use href="#i-refresh"/></svg>
+          </button>
+        </div>
+
+        <div id="notice"></div>
+        <div class="coupons" id="coupons" aria-live="polite" aria-busy="true"></div>
+
+        <section class="upcoming" id="upcoming" aria-labelledby="up-h" hidden>
+          <h2 id="up-h" class="section-h">Próximamente gratis</h2>
+          <div class="upcoming-list" id="upcoming-list"></div>
+        </section>
+      </section>
+
+      <!-- LÍNEA DE TIEMPO -->
+      <section class="view" id="view-linea" data-view="linea" aria-labelledby="linea-h" hidden>
+        <header class="work-head">
+          <h1 id="linea-h" class="headline">Cuándo empieza y termina cada oferta</h1>
+          <p class="subline" id="linea-sub">Las barras van del día en que apareció la oferta al día en que caduca. La línea roja es ahora.</p>
+        </header>
+        <div class="timeline" id="timeline"></div>
+      </section>
+
+      <!-- FREE TO PLAY -->
+      <section class="view" id="view-f2p" data-view="f2p" aria-labelledby="f2p-h" hidden>
+        <header class="work-head">
+          <h1 id="f2p-h" class="headline">Juegos que siempre son gratis</h1>
+          <p class="subline">Free-to-play: no hace falta reclamarlos, se descargan y se juegan gratis (suelen tener compras dentro del juego).</p>
+        </header>
+        <div class="toolbar">
+          <label class="search">
+            <svg aria-hidden="true"><use href="#i-search"/></svg>
+            <span class="sr-only">Buscar free-to-play</span>
+            <input type="search" id="f2p-q" placeholder="Buscar en 400+ juegos" autocomplete="off">
+          </label>
+          <label class="select">
+            <span class="sr-only">Género</span>
+            <select id="f2p-genre"><option value="">Todos los géneros</option></select>
+          </label>
+          <div class="seg" role="radiogroup" aria-label="Plataforma" id="f2p-plat">
+            <button type="button" role="radio" data-plat="">Todas</button>
+            <button type="button" role="radio" data-plat="PC">PC</button>
+            <button type="button" role="radio" data-plat="Navegador">Navegador</button>
+          </div>
+        </div>
+        <div class="catalog" id="catalog" aria-live="polite"></div>
+        <div class="more-wrap"><button type="button" class="btn btn-ghost" id="f2p-more" hidden>Mostrar más</button></div>
+      </section>
+
+      <!-- MI CUPONERA -->
+      <section class="view" id="view-cuponera" data-view="cuponera" aria-labelledby="mine-h" hidden>
+        <header class="work-head">
+          <h1 id="mine-h" class="headline">Mi cuponera</h1>
+          <p class="subline" id="mine-sub"></p>
+        </header>
+        <div id="mine"></div>
+      </section>
+    </main>
+
+    <nav class="tabbar" aria-label="Vistas">
+      <a href="#hoy" data-view="hoy"><svg><use href="#i-today"/></svg><span>Hoy</span></a>
+      <a href="#linea" data-view="linea"><svg><use href="#i-timeline"/></svg><span>Línea de tiempo</span></a>
+      <a href="#f2p" data-view="f2p"><svg><use href="#i-pad"/></svg><span>F2P</span></a>
+      <a href="#cuponera" data-view="cuponera"><svg><use href="#i-wallet"/></svg><span>Cuponera</span></a>
+    </nav>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="shared.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

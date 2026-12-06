@@ -1,0 +1,9 @@
+node_modules/
+.DS_Store
+Thumbs.db
+# Archivos de trabajo del proceso de diseño (capturas, servidor de decisión)
+.impeccable/review/
+.impeccable/questions/
+.impeccable/decision/
+.impeccable/*.local.json
+.impeccable/hook.cache.json

@@ -1,0 +1,658 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-06T22:00:15.680Z",
+  "title": "Design System: Gratis Hoy",
+  "extensions": {
+    "colorMeta": {
+      "flyer-red": {
+        "role": "primary",
+        "displayName": "Rojo Folleto",
+        "canonical": "#c42420",
+        "oklch": "oklch(53.1% 0.195 28.0)",
+        "tonalRamp": [
+          "#200000",
+          "#4b0102",
+          "#7c0105",
+          "#b2020b",
+          "#dd4036",
+          "#fd7466",
+          "#feb6ac",
+          "#fceae7"
+        ]
+      },
+      "flyer-red-deep": {
+        "role": "primary",
+        "displayName": "Rojo Folleto Profundo",
+        "canonical": "#a51c19",
+        "oklch": "oklch(46.7% 0.172 27.9)",
+        "tonalRamp": [
+          "#200000",
+          "#4c0001",
+          "#7d0004",
+          "#a9221d",
+          "#d34c42",
+          "#fe7365",
+          "#ffb5ab",
+          "#fde9e6"
+        ]
+      },
+      "red-ink": {
+        "role": "primary",
+        "displayName": "Tinta Roja",
+        "canonical": "#b3201c",
+        "oklch": "oklch(49.7% 0.183 28.1)",
+        "tonalRamp": [
+          "#210000",
+          "#4c0001",
+          "#7b0507",
+          "#ad1816",
+          "#d8473c",
+          "#fe7365",
+          "#ffb5ab",
+          "#fde9e6"
+        ]
+      },
+      "on-red": {
+        "role": "neutral",
+        "displayName": "Blanco sobre rojo",
+        "canonical": "#ffffff",
+        "oklch": "oklch(100.0% 0.000 89.9)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#242424",
+          "#404040",
+          "#5d5d5d",
+          "#808080",
+          "#a4a4a4",
+          "#cacaca",
+          "#eeeeee"
+        ]
+      },
+      "on-red-soft": {
+        "role": "neutral",
+        "displayName": "Rosa pálido sobre rojo",
+        "canonical": "#ffe1de",
+        "oklch": "oklch(93.4% 0.033 24.6)",
+        "tonalRamp": [
+          "#170505",
+          "#331e1c",
+          "#503937",
+          "#705754",
+          "#937976",
+          "#b99d9a",
+          "#e0c3c0",
+          "#fee9e7"
+        ]
+      },
+      "soon-yellow": {
+        "role": "secondary",
+        "displayName": "Amarillo Termina Pronto",
+        "canonical": "#ffd23f",
+        "oklch": "oklch(87.9% 0.162 90.9)",
+        "tonalRamp": [
+          "#110a00",
+          "#2d2301",
+          "#4e3e06",
+          "#725b04",
+          "#9b7c04",
+          "#c7a003",
+          "#f2c52c",
+          "#feeec0"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Tinta",
+        "canonical": "#16181d",
+        "oklch": "oklch(20.9% 0.010 268.2)",
+        "tonalRamp": [
+          "#090b10",
+          "#222429",
+          "#3d4045",
+          "#5b5d64",
+          "#7d8087",
+          "#a2a4ab",
+          "#c7cad1",
+          "#ebeef6"
+        ]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Tinta 2",
+        "canonical": "#464b55",
+        "oklch": "oklch(41.2% 0.018 264.4)",
+        "tonalRamp": [
+          "#080b13",
+          "#20242d",
+          "#3b404a",
+          "#585e68",
+          "#7b808b",
+          "#9fa5b0",
+          "#c5cbd7",
+          "#e8effb"
+        ]
+      },
+      "ink-3": {
+        "role": "neutral",
+        "displayName": "Tinta 3",
+        "canonical": "#636975",
+        "oklch": "oklch(52.0% 0.020 264.4)",
+        "tonalRamp": [
+          "#070b14",
+          "#1f242e",
+          "#3a404b",
+          "#585e69",
+          "#7a808d",
+          "#9ea5b2",
+          "#c4cbd8",
+          "#e8effd"
+        ]
+      },
+      "counter-grey": {
+        "role": "neutral",
+        "displayName": "Gris Mostrador",
+        "canonical": "#e4e7eb",
+        "oklch": "oklch(92.7% 0.006 255.5)",
+        "tonalRamp": [
+          "#090b0e",
+          "#222427",
+          "#3e4043",
+          "#5b5e61",
+          "#7e8084",
+          "#a2a5a9",
+          "#c8cbcf",
+          "#eceff3"
+        ]
+      },
+      "counter-grey-2": {
+        "role": "neutral",
+        "displayName": "Gris Mostrador 2",
+        "canonical": "#d6dae0",
+        "oklch": "oklch(88.7% 0.009 258.3)",
+        "tonalRamp": [
+          "#090b0f",
+          "#212429",
+          "#3d4045",
+          "#5a5e63",
+          "#7d8086",
+          "#a1a5ab",
+          "#c7cbd1",
+          "#ebeff5"
+        ]
+      },
+      "coupon-stock": {
+        "role": "neutral",
+        "displayName": "Papel de cupón",
+        "canonical": "#ffffff",
+        "oklch": "oklch(100.0% 0.000 89.9)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#242424",
+          "#404040",
+          "#5d5d5d",
+          "#808080",
+          "#a4a4a4",
+          "#cacaca",
+          "#eeeeee"
+        ]
+      },
+      "perforation": {
+        "role": "neutral",
+        "displayName": "Perforación",
+        "canonical": "#b4bac4",
+        "oklch": "oklch(78.7% 0.016 260.7)",
+        "tonalRamp": [
+          "#080b12",
+          "#20242c",
+          "#3b4048",
+          "#595e67",
+          "#7b818a",
+          "#9fa5af",
+          "#c5cbd5",
+          "#e9eff9"
+        ]
+      },
+      "rule-line": {
+        "role": "neutral",
+        "displayName": "Línea",
+        "canonical": "#d3d7dd",
+        "oklch": "oklch(87.8% 0.009 258.3)",
+        "tonalRamp": [
+          "#090b0f",
+          "#212429",
+          "#3d4045",
+          "#5a5e63",
+          "#7d8086",
+          "#a1a5ab",
+          "#c7cbd1",
+          "#ebeff5"
+        ]
+      },
+      "store-epic": {
+        "role": "tertiary",
+        "displayName": "Tono de tienda: Epic Games",
+        "canonical": "#3d4350",
+        "oklch": "oklch(38.3% 0.024 265.7)",
+        "tonalRamp": [
+          "#070b15",
+          "#1f2430",
+          "#3a404d",
+          "#575e6b",
+          "#79808f",
+          "#9ea5b4",
+          "#c3cbda",
+          "#e7efff"
+        ]
+      },
+      "store-steam": {
+        "role": "tertiary",
+        "displayName": "Tono de tienda: Steam",
+        "canonical": "#1a66c2",
+        "oklch": "oklch(51.8% 0.161 256.3)",
+        "tonalRamp": [
+          "#000924",
+          "#00224e",
+          "#023d80",
+          "#085ab5",
+          "#367fde",
+          "#64a6fe",
+          "#abcdfc",
+          "#e6effd"
+        ]
+      },
+      "store-gog": {
+        "role": "tertiary",
+        "displayName": "Tono de tienda: GOG",
+        "canonical": "#7b3fc4",
+        "oklch": "oklch(51.3% 0.197 300.2)",
+        "tonalRamp": [
+          "#120029",
+          "#31015a",
+          "#540095",
+          "#7234b9",
+          "#955be2",
+          "#b688ff",
+          "#d4bdfe",
+          "#f1ebfe"
+        ]
+      },
+      "store-prime": {
+        "role": "tertiary",
+        "displayName": "Tono de tienda: Prime Gaming",
+        "canonical": "#0e8fa3",
+        "oklch": "oklch(59.8% 0.102 212.3)",
+        "tonalRamp": [
+          "#000e12",
+          "#042930",
+          "#064853",
+          "#076979",
+          "#1090a4",
+          "#49b5ca",
+          "#73dcf1",
+          "#d3f6fd"
+        ]
+      },
+      "store-itch": {
+        "role": "tertiary",
+        "displayName": "Tono de tienda: itch.io",
+        "canonical": "#d0457f",
+        "oklch": "oklch(60.1% 0.182 358.5)",
+        "tonalRamp": [
+          "#1e000b",
+          "#480023",
+          "#77003f",
+          "#a6175c",
+          "#d0457f",
+          "#fa6ca3",
+          "#ffb0ca",
+          "#ffe8ee"
+        ]
+      },
+      "store-indiegala": {
+        "role": "tertiary",
+        "displayName": "Tono de tienda: IndieGala",
+        "canonical": "#d96a12",
+        "oklch": "oklch(64.5% 0.163 50.7)",
+        "tonalRamp": [
+          "#1a0400",
+          "#3d1800",
+          "#652e04",
+          "#924404",
+          "#c55f0b",
+          "#f38235",
+          "#ffb890",
+          "#fceae1"
+        ]
+      },
+      "store-ubisoft": {
+        "role": "tertiary",
+        "displayName": "Tono de tienda: Ubisoft",
+        "canonical": "#2a8c4a",
+        "oklch": "oklch(56.8% 0.134 150.3)",
+        "tonalRamp": [
+          "#001003",
+          "#012d10",
+          "#034e21",
+          "#057133",
+          "#369653",
+          "#5fbc77",
+          "#86e39c",
+          "#c9fed3"
+        ]
+      },
+      "store-ea": {
+        "role": "tertiary",
+        "displayName": "Tono de tienda: EA",
+        "canonical": "#5b6b7a",
+        "oklch": "oklch(52.0% 0.031 246.7)",
+        "tonalRamp": [
+          "#020c17",
+          "#182532",
+          "#33424f",
+          "#50606e",
+          "#728292",
+          "#96a7b7",
+          "#bbcdde",
+          "#e4f0fc"
+        ]
+      },
+      "store-stove": {
+        "role": "tertiary",
+        "displayName": "Tono de tienda: Stove",
+        "canonical": "#8c5a3c",
+        "oklch": "oklch(51.6% 0.079 51.2)",
+        "tonalRamp": [
+          "#190500",
+          "#3d1800",
+          "#603213",
+          "#815032",
+          "#a67254",
+          "#cd9777",
+          "#f5bc9c",
+          "#fdeae0"
+        ]
+      },
+      "store-mobile": {
+        "role": "tertiary",
+        "displayName": "Tono de tienda: Móvil",
+        "canonical": "#4f7a1f",
+        "oklch": "oklch(52.9% 0.128 131.7)",
+        "tonalRamp": [
+          "#040f00",
+          "#162b00",
+          "#2a4a00",
+          "#416b09",
+          "#639037",
+          "#87b55d",
+          "#acdc82",
+          "#d3ffaf"
+        ]
+      },
+      "store-console": {
+        "role": "tertiary",
+        "displayName": "Tono de tienda: Consola",
+        "canonical": "#2b4c7e",
+        "oklch": "oklch(41.7% 0.093 258.5)",
+        "tonalRamp": [
+          "#000827",
+          "#022150",
+          "#1f3f70",
+          "#3c5e91",
+          "#5e81b7",
+          "#81a6df",
+          "#acccfe",
+          "#e5effe"
+        ]
+      },
+      "store-vr": {
+        "role": "tertiary",
+        "displayName": "Tono de tienda: VR",
+        "canonical": "#5b5bd6",
+        "oklch": "oklch(54.0% 0.184 278.3)",
+        "tonalRamp": [
+          "#080031",
+          "#1d006d",
+          "#33239d",
+          "#4c48c1",
+          "#6b6eeb",
+          "#919afd",
+          "#bec6fe",
+          "#ebeefc"
+        ]
+      },
+      "store-otras": {
+        "role": "tertiary",
+        "displayName": "Tono de tienda: Otras",
+        "canonical": "#7a7f87",
+        "oklch": "oklch(59.5% 0.014 259.8)",
+        "tonalRamp": [
+          "#080b11",
+          "#20242b",
+          "#3c4047",
+          "#595e65",
+          "#7b8189",
+          "#a0a5ad",
+          "#c5cbd4",
+          "#e9eff8"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Titular resumen",
+        "purpose": "Sólo el titular «Tienes N juegos gratis por reclamar»."
+      },
+      "headline": {
+        "displayName": "Encabezado de sección",
+        "purpose": "Secciones como Próximamente y Mi cuponera."
+      },
+      "title": {
+        "displayName": "Título de cupón",
+        "purpose": "Nombre del juego en el cupón y en el estado vacío."
+      },
+      "gratis": {
+        "displayName": "GRATIS",
+        "purpose": "La palabra GRATIS del cupón, en tinta roja, mayúsculas."
+      },
+      "stamp": {
+        "displayName": "Sello",
+        "purpose": "Sellos CANJEADO / CADUCADO, mayúsculas."
+      },
+      "body": {
+        "displayName": "Cuerpo",
+        "purpose": "Texto corriente; cifras tabulares en todo el cuerpo."
+      },
+      "label": {
+        "displayName": "Rótulo",
+        "purpose": "Rótulos de campo y de grupo en mayúsculas (Válido hasta, Tiendas)."
+      }
+    },
+    "shadows": [
+      {
+        "name": "contact",
+        "value": "0 1px 2px rgb(22 24 29 / .06)",
+        "purpose": "Cupones y filas free-to-play en reposo."
+      },
+      {
+        "name": "ambient",
+        "value": "0 1px 2px rgb(22 24 29 / .08), 0 6px 18px -8px rgb(22 24 29 / .18)",
+        "purpose": "Línea de tiempo y tarjetas de Próximamente."
+      },
+      {
+        "name": "lift",
+        "value": "0 2px 4px rgb(22 24 29 / .08), 0 16px 32px -14px rgb(22 24 29 / .32)",
+        "purpose": "Hover del catálogo free-to-play."
+      },
+      {
+        "name": "toast",
+        "value": "0 12px 30px -10px rgb(0 0 0 / .45)",
+        "purpose": "Sólo el toast flotante."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(.16, 1, .3, 1)",
+        "purpose": "Curva por defecto: desplegables, sellos, talón, toast, hover."
+      },
+      {
+        "name": "state",
+        "value": ".15s",
+        "purpose": "Cambios de color/borde en hover."
+      },
+      {
+        "name": "claim-scissors",
+        "value": ".45s cubic-bezier(.5, 0, .3, 1)",
+        "purpose": "Tijeras recorriendo la perforación."
+      },
+      {
+        "name": "claim-tear",
+        "value": ".55s .42s cubic-bezier(.16, 1, .3, 1)",
+        "purpose": "El talón se suelta: translateY(10px) rotate(1.5deg), opacidad .35."
+      },
+      {
+        "name": "claim-stamp",
+        "value": ".28s .5s cubic-bezier(.16, 1, .3, 1)",
+        "purpose": "El sello cae de scale(1.7) rotate(-16deg) a rotate(-9deg)."
+      },
+      {
+        "name": "claim-settle",
+        "value": "1150ms + View Transition",
+        "purpose": "Recomposición y paso a Mi cuponera; omitido con movimiento reducido."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "compact",
+        "value": "860px",
+        "purpose": "Raíl a cabecera, pestañas inferiores, rejillas a una columna."
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Botón primario «Reclamar»",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Acción principal de cada cupón: abre la tienda para reclamar.",
+      "html": "<a class=\"ds-btn ds-btn-primary\" href=\"#\">Reclamar <svg viewBox=\"0 0 24 24\" width=\"17\" height=\"17\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6\"/></svg></a>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:40px;padding:0 15px;border-radius:9px;border:1.5px solid transparent;font:680 15px/1 \"Archivo\",system-ui,sans-serif;text-decoration:none;cursor:pointer;white-space:nowrap;transition:background-color .15s,border-color .15s,color .15s,transform .1s}.ds-btn:active{transform:translateY(1px)}.ds-btn:focus-visible{outline:2px solid var(--focus,#16181d);outline-offset:2px}.ds-btn-primary{background:var(--red,#c42420);color:#fff}.ds-btn-primary:hover{background:var(--red-deep,#a51c19)}"
+    },
+    {
+      "name": "Botón fantasma «Ya lo tengo»",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Marca el cupón como reclamado y dispara el gesto de recorte.",
+      "html": "<button class=\"ds-btn ds-btn-ghost\"><svg viewBox=\"0 0 24 24\" width=\"17\" height=\"17\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 6 9 17l-5-5\"/></svg>Ya lo tengo</button>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:40px;padding:0 15px;border-radius:9px;border:1.5px solid transparent;font:680 15px/1 \"Archivo\",system-ui,sans-serif;text-decoration:none;cursor:pointer;white-space:nowrap;transition:background-color .15s,border-color .15s,color .15s,transform .1s}.ds-btn:active{transform:translateY(1px)}.ds-btn:focus-visible{outline:2px solid var(--focus,#16181d);outline-offset:2px}.ds-btn-ghost{background:var(--stock,#fff);border-color:var(--line,#d3d7dd);color:var(--ink,#16181d)}.ds-btn-ghost:hover{border-color:var(--ink,#16181d)}"
+    },
+    {
+      "name": "Búsqueda",
+      "kind": "input",
+      "refersTo": "search-input",
+      "description": "Campo de búsqueda de la barra de herramientas.",
+      "html": "<label class=\"ds-search\"><svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\"><circle cx=\"11\" cy=\"11\" r=\"7\"/><path d=\"m20 20-3.5-3.5\"/></svg><input placeholder=\"Buscar juego\"></label>",
+      "css": ".ds-search{position:relative;display:flex;align-items:center;width:300px}.ds-search svg{position:absolute;left:11px;color:var(--ink-3,#636975)}.ds-search input{width:100%;height:40px;padding:0 12px 0 36px;border:1.5px solid var(--line,#d3d7dd);border-radius:9px;background:var(--stock,#fff);font:400 15px \"Archivo\",system-ui,sans-serif;color:var(--ink,#16181d);transition:border-color .15s}.ds-search input::placeholder{color:var(--ink-3,#636975)}.ds-search input:hover{border-color:var(--perf,#b4bac4)}.ds-search input:focus{outline:none;border-color:var(--ink,#16181d)}"
+    },
+    {
+      "name": "Raíl de navegación",
+      "kind": "nav",
+      "refersTo": "rail-nav-active",
+      "description": "Raíl rojo con vistas y filtros de tienda con su tono fijo.",
+      "html": "<nav class=\"ds-rail\"><a class=\"ds-view\" aria-current=\"page\" href=\"#\"><span>Hoy</span><em>16</em></a><a class=\"ds-view\" href=\"#\"><span>Línea de tiempo</span></a><button class=\"ds-store\" style=\"--store:#d96a12\"><i></i><span>IndieGala</span><b>8</b></button><button class=\"ds-store\" aria-pressed=\"true\" style=\"--store:#1a66c2\"><i></i><span>Steam</span><b>1</b></button></nav>",
+      "css": ".ds-rail{display:flex;flex-direction:column;gap:2px;width:252px;padding:14px;background:var(--red,#c42420);font:560 15px \"Archivo\",system-ui,sans-serif}.ds-view,.ds-store{display:flex;align-items:center;gap:10px;padding:9px 10px;border:0;border-radius:8px;background:none;color:var(--on-red-2,#ffe1de);text-decoration:none;font:inherit;cursor:pointer;text-align:left;transition:background-color .15s,color .15s}.ds-view span,.ds-store span{flex:1}.ds-view:hover,.ds-store:hover{background:rgb(0 0 0 / .12);color:#fff}.ds-view[aria-current=\"page\"]{background:var(--stock,#fff);color:var(--ink,#16181d)}.ds-view em{font-style:normal;font-size:12px;font-weight:700;padding:1px 7px;border-radius:99px;background:var(--ground,#e4e7eb);color:var(--ink,#16181d)}.ds-store{padding:7px 10px;border-radius:7px}.ds-store i{width:14px;height:14px;border-radius:4px;background:var(--store);box-shadow:0 0 0 2px rgb(255 255 255 / .9)}.ds-store b{font-size:13px;font-weight:650}.ds-store[aria-pressed=\"true\"]{background:rgb(0 0 0 / .22);color:#fff;font-weight:650}.ds-rail :focus-visible{outline:2px solid #fff;outline-offset:2px}"
+    },
+    {
+      "name": "Etiquetas de oferta",
+      "kind": "chip",
+      "refersTo": "tag-keep",
+      "description": "Sólido = para siempre; discontinuo = temporal; contorno rojo = nuevo.",
+      "html": "<span class=\"ds-tag ds-keep\">∞ Tuyo para siempre</span> <span class=\"ds-tag ds-temp\">Temporal</span> <span class=\"ds-tag ds-new\">Nuevo</span>",
+      "css": ".ds-tag{display:inline-flex;align-items:center;gap:5px;height:23px;padding:0 8px;border-radius:5px;font:760 11.5px \"Archivo\",system-ui,sans-serif;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap}.ds-keep{background:var(--ink,#16181d);color:#fff}.ds-temp{border:1.5px dashed var(--ink,#16181d);color:var(--ink,#16181d)}.ds-new{height:20px;padding:0 6px;border:1.5px solid var(--red-ink,#b3201c);color:var(--red-ink,#b3201c);font-size:10.5px}"
+    },
+    {
+      "name": "Cuenta atrás",
+      "kind": "chip",
+      "refersTo": "countdown-soon",
+      "description": "Chip tabular de tiempo restante; amarillo sólo si termina pronto.",
+      "html": "<span class=\"ds-count\">3 d 18 h</span> <span class=\"ds-count ds-soon\">1 d 2 h</span>",
+      "css": ".ds-count{display:inline-block;padding:1px 7px;border-radius:4px;background:rgb(255 255 255 / .75);box-shadow:inset 0 0 0 1px var(--line,#d3d7dd);font:800 15px \"Archivo\",system-ui,sans-serif;font-stretch:80%;font-variant-numeric:tabular-nums;color:var(--ink,#16181d)}.ds-soon{background:var(--yellow,#ffd23f);box-shadow:none}"
+    },
+    {
+      "name": "Cupón",
+      "kind": "card",
+      "refersTo": "coupon",
+      "description": "Componente firma: troquel, arte interior, GRATIS, perforación con muescas, talón teñido por tienda.",
+      "html": "<article class=\"ds-coupon\" style=\"--store:#1a66c2\"><div class=\"ds-body\"><div class=\"ds-art\">JUEGO</div><h3>Nombre del juego</h3><div class=\"ds-price\"><s>19,99 US$</s><strong>Gratis</strong><span class=\"ds-keep\">∞ Tuyo para siempre</span></div></div><div class=\"ds-perf\"><svg class=\"ds-cut\" viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"6\" cy=\"6\" r=\"3\"/><circle cx=\"6\" cy=\"18\" r=\"3\"/><path d=\"M20 4 8.12 15.88M14.47 14.48 20 20M8.12 8.12 12 12\"/></svg></div><div class=\"ds-stub\"><p class=\"ds-issuer\"><i></i>Steam · PC</p><div class=\"ds-valid\"><span>Termina pronto · válido hasta</span><time>lun, 7 dic, 19:59</time><b>1 d 2 h</b></div><div class=\"ds-actions\"><a href=\"#\" class=\"ds-primary\">Reclamar</a><button class=\"ds-ghost\">Ya lo tengo</button></div></div></article>",
+      "css": ".ds-coupon{width:300px;display:flex;flex-direction:column;background:var(--stock,#fff);border:2px dashed var(--perf,#b4bac4);border-radius:4px;box-shadow:0 1px 2px rgb(22 24 29 / .06);font:400 15px/1.45 \"Archivo\",system-ui,sans-serif;color:var(--ink,#16181d);font-variant-numeric:tabular-nums}.ds-body{display:flex;flex-direction:column;gap:10px;padding:12px 12px 16px}.ds-art{aspect-ratio:460/190;border-radius:2px;display:grid;place-items:center;background:color-mix(in srgb,var(--store) 18%,#e4e7eb);font-size:22px;font-weight:850;font-stretch:70%;color:color-mix(in srgb,var(--store) 80%,#16181d)}.ds-coupon h3{margin:4px 4px 0;font-size:20px;line-height:1.12;font-weight:780;font-stretch:84%}.ds-price{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:0 4px}.ds-price s{color:#464b55;text-decoration-color:color-mix(in srgb,#b3201c 70%,transparent)}.ds-price strong{font-size:38px;line-height:.9;font-weight:900;font-stretch:62%;text-transform:uppercase;color:var(--red-ink,#b3201c)}.ds-keep{display:inline-flex;align-items:center;height:23px;padding:0 8px;border-radius:5px;background:#16181d;color:#fff;font-size:11.5px;font-weight:760;letter-spacing:.05em;text-transform:uppercase}.ds-perf{position:relative;margin:0 14px;border-top:2px dashed var(--perf,#b4bac4)}.ds-perf::before,.ds-perf::after{content:\"\";position:absolute;top:-12px;width:22px;height:22px;border-radius:50%;background:var(--ground,#e4e7eb)}.ds-perf::before{left:-28px}.ds-perf::after{right:-28px}.ds-cut{position:absolute;left:-2px;top:-11px;color:#636975;background:#fff}.ds-stub{display:flex;flex-direction:column;gap:12px;padding:14px 16px 16px;background:color-mix(in srgb,var(--store) 9%,#fff)}.ds-issuer{display:flex;align-items:center;gap:8px;margin:0;font-size:13.5px;font-weight:650;color:color-mix(in srgb,var(--store) 62%,#16181d)}.ds-issuer i{width:11px;height:11px;border-radius:3px;background:var(--store)}.ds-valid{display:grid;grid-template-columns:1fr auto;align-items:end;gap:2px 12px}.ds-valid span{grid-column:1/-1;font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}.ds-valid time{font-weight:600}.ds-valid b{font-weight:800;font-stretch:80%;padding:1px 7px;border-radius:4px;background:var(--yellow,#ffd23f)}.ds-actions{display:flex;gap:8px}.ds-primary,.ds-ghost{height:40px;display:inline-flex;align-items:center;justify-content:center;padding:0 15px;border-radius:9px;border:1.5px solid transparent;font:680 15px \"Archivo\",system-ui,sans-serif;text-decoration:none;cursor:pointer;transition:background-color .15s,border-color .15s}.ds-primary{flex:1;background:#c42420;color:#fff}.ds-primary:hover{background:#a51c19}.ds-ghost{background:#fff;border-color:#d3d7dd;color:#16181d}.ds-ghost:hover{border-color:#16181d}.ds-primary:focus-visible,.ds-ghost:focus-visible{outline:2px solid #16181d;outline-offset:2px}"
+    },
+    {
+      "name": "Sello CANJEADO / CADUCADO",
+      "kind": "custom",
+      "refersTo": "stamp",
+      "description": "Estado final como tinta de sello de goma, nunca como etiqueta.",
+      "html": "<div class=\"ds-stamps\"><span class=\"ds-stamp\">Canjeado</span><span class=\"ds-stamp ds-grey\">Caducado</span></div>",
+      "css": ".ds-stamps{display:flex;gap:40px;padding:30px;background:#fff}.ds-stamp{display:inline-block;padding:4px 14px;border:3px solid currentColor;border-radius:6px;outline:1.5px solid currentColor;outline-offset:3px;font:900 30px \"Archivo\",system-ui,sans-serif;font-stretch:66%;letter-spacing:.06em;text-transform:uppercase;color:var(--red-ink,#b3201c);mix-blend-mode:multiply;opacity:.92;transform:rotate(-9deg);transition:transform .28s cubic-bezier(.16,1,.3,1)}.ds-stamp:hover{transform:rotate(-9deg) scale(1.04)}.ds-grey{color:var(--ink-2,#464b55)}"
+    }
+  ],
+  "narrative": {
+    "northStar": "La cuponera",
+    "overview": "Cada juego gratis es un cupón de folleto de supermercado: papel blanco con borde troquelado, precio tachado junto a un GRATIS rojo y condensado, un talón con la fecha de validez y una perforación por donde se recorta. La carcasa es un raíl rojo de folleto sobre un fondo gris de mostrador; el trabajo ocurre en la rejilla de cupones. Nada desaparece: lo reclamado se sella CANJEADO y pasa a Mi cuponera; lo perdido se sella CADUCADO.\n\nLa densidad es la de una hoja de cupones: rejilla apretada (22px entre cupones), mucha información en poco espacio, y una sola tipografía variable (Archivo) que se estrecha en los momentos de grito (GRATIS, sellos, marca) y se mantiene a anchura normal para leer. Los números son siempre tabulares: el tiempo restante es el dato más importante después del nombre del juego.\n\nEl mundo rechaza el patrón por defecto de la categoría: rejilla de tarjetas azul marino oscuro con acento azul y portadas flotando en mosaicos.",
+    "keyCharacteristics": [
+      "Raíl rojo de folleto + fondo gris de mostrador + cupones de papel blanco.",
+      "Borde discontinuo de troquel como firma material (cupones, recibos, estado vacío, marca).",
+      "Un tono fijo por tienda, idéntico en todo el sistema.",
+      "Amarillo reservado exclusivamente para «termina pronto».",
+      "Archivo variable: anchura 62–90% para gritar, 100% para leer; cifras tabulares en todo el cuerpo.",
+      "Estados como sellos de goma entintados, no como etiquetas."
+    ],
+    "rules": [
+      {
+        "name": "The Reserved Yellow Rule",
+        "body": "El amarillo significa «termina pronto» y nada más. Ningún otro estado, aviso, realce o decoración puede usarlo.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Hue Per Store Rule",
+        "body": "Cada tienda tiene un único tono fijo, definido en un solo sitio, y aparece idéntico en el filtro del raíl, la muestra y el texto del emisor, el tinte del talón y la barra de la línea de tiempo. No se crean variantes por vista.",
+        "section": "colors"
+      },
+      {
+        "name": "The Red Has Two Jobs Rule",
+        "body": "El rojo de folleto es superficie y acción (raíl, botón primario, marca «Ahora»); la tinta roja es texto sobre papel. No se usa rojo para bordes decorativos ni fondos de tarjeta.",
+        "section": "colors"
+      },
+      {
+        "name": "The Width Is Volume Rule",
+        "body": "Para gritar se estrecha, no se agranda: GRATIS 62%, sellos 66%, marca 72%, titular 78%, títulos 82–90%, lectura 100%.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tabular Clock Rule",
+        "body": "Todo el cuerpo lleva `font-variant-numeric: tabular-nums`; las cuentas atrás («1 d 2 h») van a 800, anchura 80%, en un chip.",
+        "section": "typography"
+      },
+      {
+        "name": "The Paper On Counter Rule",
+        "body": "Los cupones no flotan: su profundidad la dan el troquel y las muescas, no la sombra.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** pinta de amarillo (soon-yellow) sólo lo que termina en menos de 48 h, y acompáñalo siempre de las palabras «Termina pronto».",
+      "**Do** toma el color de cada tienda de su único tono fijo y aplícalo con las mezclas establecidas (9% talón, 18% arte, 62% texto, sólido en muestras y barras).",
+      "**Do** construye cualquier oferta nueva con la anatomía completa del cupón: troquel, arte interior, título, precio tachado + GRATIS + tipo, perforación con muescas, talón teñido, validez con cuenta atrás tabular, acciones.",
+      "**Do** expresa los estados finales como sellos de tinta (CANJEADO en tinta roja, CADUCADO en tinta gris), nunca haciendo desaparecer el elemento.",
+      "**Do** usa el eje de anchura de Archivo para la jerarquía y mantén las cifras tabulares.",
+      "**Do** marca lo permanente con bloque sólido y lo provisional con borde discontinuo."
+    ],
+    "donts": [
+      "**Don't** uses el amarillo para avisos, novedades, realces ni hover.",
+      "**Don't** inventes un segundo color para una tienda ni la identifiques con logotipos oficiales; sólo nombre y tono.",
+      "**Don't** vuelvas a la rejilla de tarjetas azul marino oscuro con acento azul y portadas flotando.",
+      "**Don't** hagas flotar los cupones con sombras grandes; el papel descansa sobre el mostrador.",
+      "**Don't** comuniques «tuyo para siempre», «temporal» o «termina pronto» sólo con color.",
+      "**Don't** añadas una segunda familia tipográfica."
+    ]
+  }
+}
