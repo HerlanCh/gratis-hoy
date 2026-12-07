@@ -4,7 +4,7 @@
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
-const { fetchGamerPower, fetchEpic, fetchFreeToPlay, mergeEpic, STORES } = require('./src/sources');
+const { buildFree, fetchFreeToPlay } = require('./src/sources');
 
 const PORT = Number(process.env.PORT) || 3000;
 const PUBLIC = path.join(__dirname, 'public');
@@ -13,28 +13,6 @@ const F2P_TTL = 6 * 60 * 60 * 1000; // 6 h
 
 const cache = { free: null, freeAt: 0, f2p: null, f2pAt: 0 };
 let inflight = null;
-
-async function buildFree() {
-  const [gp, epic] = await Promise.allSettled([fetchGamerPower(), fetchEpic()]);
-  const sources = {
-    gamerpower: gp.status === 'fulfilled' ? 'ok' : String(gp.reason && gp.reason.message),
-    epic: epic.status === 'fulfilled' ? 'ok' : String(epic.reason && epic.reason.message),
-  };
-  if (gp.status === 'rejected' && epic.status === 'rejected') {
-    throw new Error('No se pudo contactar con ninguna fuente');
-  }
-  const gpGames = gp.status === 'fulfilled' ? gp.value : [];
-  const epicData = epic.status === 'fulfilled' ? epic.value : { now: [], upcoming: [] };
-  const now = Date.now();
-  const games = mergeEpic(gpGames, epicData).filter((g) => !g.endsAt || Date.parse(g.endsAt) > now);
-  return {
-    updatedAt: new Date().toISOString(),
-    sources,
-    stores: STORES.map(({ id, name }) => ({ id, name })).concat({ id: 'otras', name: 'Otras' }),
-    games,
-    upcoming: epicData.upcoming,
-  };
-}
 
 async function getFree(force) {
   if (!force && cache.free && Date.now() - cache.freeAt < FREE_TTL) return cache.free;

@@ -1,9 +1,13 @@
-# Publica la carpeta public/ en GitHub Pages en cada push a main.
+# Publica la web en GitHub Pages. Cada 2 horas regenera public/data/free.json
+# (Epic con hora exacta, próximos de Epic y fines de semana gratis de Steam),
+# que el navegador no puede leer por su cuenta.
 name: Publicar en GitHub Pages
 
 on:
   push:
     branches: [main]
+  schedule:
+    - cron: "17 */2 * * *"
   workflow_dispatch:
 
 permissions:
@@ -23,6 +27,11 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Generar datos (GamerPower + Epic + Steam)
+        run: node scripts/build-data.js
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

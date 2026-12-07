@@ -96,7 +96,22 @@
     }));
   }
 
-  const api = { GP_URL, F2P_URL, STORES, STORE_LIST, detectStore, cleanTitle, norm, TEMP_RX, parseWorth, parseGPDate, normalizeGP, normalizeF2P };
+  // Versión publicada (sin servidor): combina la instantánea que GitHub Actions
+  // genera cada 2 h (Epic exacto, próximos, fines de semana de Steam) con
+  // GamerPower en vivo, que es lo único que el navegador puede leer directamente.
+  function mergeSnapshot(live, snap) {
+    const now = Date.now();
+    const alive = (g) => !g.endsAt || Date.parse(g.endsAt) > now;
+    const snapGames = (snap && snap.games) || [];
+    if (!live) return snapGames.filter(alive);
+    const byId = new Map(snapGames.map((g) => [g.id, g]));
+    // La instantánea manda en los de GamerPower que Epic corrigió (hora exacta, enlace directo).
+    const games = live.map((g) => (byId.get(g.id) && byId.get(g.id).endsExact ? byId.get(g.id) : g));
+    for (const g of snapGames) if (!g.id.startsWith('gp-')) games.push(g);
+    return games.filter(alive);
+  }
+
+  const api = { mergeSnapshot, GP_URL, F2P_URL, STORES, STORE_LIST, detectStore, cleanTitle, norm, TEMP_RX, parseWorth, parseGPDate, normalizeGP, normalizeF2P };
   if (typeof module === 'object' && module.exports) module.exports = api;
   else root.JGShared = api;
 })(typeof self !== 'undefined' ? self : this);

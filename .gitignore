@@ -7,3 +7,6 @@ Thumbs.db
 .impeccable/decision/
 .impeccable/*.local.json
 .impeccable/hook.cache.json
+
+# Generado por GitHub Actions
+public/data/

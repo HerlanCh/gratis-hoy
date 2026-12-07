@@ -2,7 +2,7 @@
 // últimos datos y, en Android con la app instalada, revisa en segundo plano.
 importScripts('shared.js');
 
-const VERSION = 'jg-v1';
+const VERSION = 'jg-v2';
 const SHELL = [
   './', 'index.html', 'styles.css', 'app.js', 'shared.js', 'manifest.webmanifest',
   'fonts/archivo-latin.woff2', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/badge-96.png',
@@ -62,8 +62,13 @@ function left(ms) {
 async function backgroundCheck() {
   const s = await readState();
   if (!s || !s.notify) return;
-  const res = await fetch(self.JGShared.GP_URL);
-  const games = self.JGShared.normalizeGP(await res.json());
+  const J = self.JGShared;
+  const [snap, live] = await Promise.all([
+    fetch('data/free.json', { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).catch(() => null),
+    fetch(J.GP_URL).then((r) => r.json()).then(J.normalizeGP).catch(() => null),
+  ]);
+  if (!snap && !live) return;
+  const games = J.mergeSnapshot(live, snap);
   const seen = new Set(s.seen || []);
   const claimed = new Set(s.claimed || []);
   const stores = new Set(s.stores || []);
@@ -75,7 +80,7 @@ async function backgroundCheck() {
 
   for (const g of games) {
     if (!seen.has(g.id) && ok(g) && !was(g.id, 'new')) {
-      notes.push(['Nuevo juego gratis', g.title, g, 'new']);
+      notes.push([g.kind === 'temp' ? 'Gratis por tiempo limitado' : 'Nuevo juego gratis', g.title, g, 'new']);
       mark(g.id, 'new');
     }
     const ms = g.endsAt ? Date.parse(g.endsAt) - Date.now() : Infinity;

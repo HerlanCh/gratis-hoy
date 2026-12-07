@@ -110,13 +110,26 @@ async function viaServerOr(path, direct) {
   return direct();
 }
 
-const fetchFree = (force) => viaServerOr('api/free' + (force ? '?refresh=1' : ''), async () => ({
-  updatedAt: new Date().toISOString(),
-  sources: { gamerpower: 'ok', epic: 'static' },
-  stores: S.STORE_LIST,
-  games: S.normalizeGP(await getJSON(S.GP_URL)),
-  upcoming: [],
-}));
+const fetchFree = (force) => viaServerOr('api/free' + (force ? '?refresh=1' : ''), async () => {
+  const [snap, live] = await Promise.all([
+    getJSON('data/free.json?t=' + Math.floor(Date.now() / 600e3)).catch(() => null),
+    getJSON(S.GP_URL).then(S.normalizeGP).catch(() => null),
+  ]);
+  if (!snap && !live) throw new Error('No se pudo contactar con las fuentes.');
+  const now = Date.now();
+  return {
+    updatedAt: live ? new Date().toISOString() : snap.updatedAt,
+    sources: {
+      gamerpower: live ? 'ok' : 'snapshot',
+      epic: snap ? snap.sources.epic : 'static',
+      steam: snap ? snap.sources.steam : 'static',
+    },
+    snapshotAt: snap ? snap.updatedAt : null,
+    stores: S.STORE_LIST,
+    games: S.mergeSnapshot(live, snap),
+    upcoming: ((snap && snap.upcoming) || []).filter((g) => Date.parse(g.startsAt) > now),
+  };
+});
 
 const fetchF2P = () => viaServerOr('api/f2p', async () => ({
   updatedAt: new Date().toISOString(),
@@ -226,7 +239,7 @@ function notifyFor(fresh, games) {
   if (!state.notify || !('Notification' in window) || Notification.permission !== 'granted') return;
   for (const g of fresh) {
     if (state.claimed[g.id] || !passesStore(g)) continue;
-    sendNote('Nuevo juego gratis', `${g.title} · ${storeName(g.store)}`, g, 'new-' + g.id);
+    sendNote(g.kind === 'temp' ? 'Gratis por tiempo limitado' : 'Nuevo juego gratis', `${g.title} · ${storeName(g.store)}${g.kind === 'temp' && g.endsAt ? ' · hasta ' + fmtDate.format(new Date(g.endsAt)) : ''}`, g, 'new-' + g.id);
     mark(g.id, 'new');
   }
   for (const g of games) {
@@ -345,7 +358,7 @@ function renderHeadline() {
   }
   const open = state.data.games.filter((g) => !state.claimed[g.id] && passesStore(g));
   const soon = open.filter(isSoon).length;
-  const worth = open.reduce((t, g) => t + (g.worth || 0), 0);
+  const worth = open.filter((g) => g.kind === 'keep').reduce((t, g) => t + (g.worth || 0), 0);
   const claimedToday = state.data.games.filter((g) => state.claimed[g.id] && passesStore(g)).length;
   if (!open.length) {
     h.innerHTML = claimedToday ? 'Lo tienes todo: no queda nada por reclamar' : 'Hoy no hay juegos gratis en estas tiendas';
@@ -358,7 +371,7 @@ function renderHeadline() {
   if (keep) bits.push(`${keep} para siempre`);
   if (temp) bits.push(`${plural(temp, 'temporal', 'temporales')}`);
   if (soon) bits.push(`<span class="soon-mark">${plural(soon, 'termina', 'terminan')} en menos de 48 h</span>`);
-  if (worth) bits.push(`valen ${money.format(worth)} en total`);
+  if (worth) bits.push(`los que te quedas valen ${money.format(worth)}`);
   if (claimedToday) bits.push(`${plural(claimedToday, 'ya reclamado', 'ya reclamados')}`);
   if (state.selStores.size) bits.push(`filtrando ${plural(state.selStores.size, 'tienda', 'tiendas')}`);
   sub.innerHTML = bits.join(' · ');
@@ -370,7 +383,9 @@ function renderNotice() {
   if (state.error && d) msgs.push(`<b>No se pudo actualizar.</b> ${esc(state.error)} Mostrando los últimos datos cargados.`);
   if (d?.stale) msgs.push('<b>Las fuentes no responden.</b> Estos datos pueden estar desactualizados.');
   if (d && !['ok', 'static'].includes(d.sources.epic)) msgs.push('<b>Epic Games no respondió.</b> Puede faltar la fecha exacta de su juego gratis; el resto está al día.');
-  if (d && d.sources.gamerpower !== 'ok') msgs.push('<b>GamerPower no respondió.</b> Sólo se muestran las ofertas de Epic Games.');
+  if (d && d.sources.steam && !['ok', 'static'].includes(d.sources.steam)) msgs.push('<b>Steam no respondió.</b> Puede faltar algún fin de semana gratis.');
+  if (d && d.sources.gamerpower === 'snapshot') msgs.push(`<b>GamerPower no respondió.</b> Mostrando la copia de ${ago(d.snapshotAt)}.`);
+  else if (d && d.sources.gamerpower !== 'ok') msgs.push('<b>GamerPower no respondió.</b> Sólo se muestran las ofertas de Epic Games y Steam.');
   n.innerHTML = msgs.map((m) => `<p class="notice">${icon('alert')}<span>${m}</span></p>`).join('');
 }
 
@@ -380,7 +395,8 @@ function couponHTML(g) {
   const kind = g.kind === 'keep'
     ? `<span class="tag tag-keep" title="Lo reclamas una vez y queda en tu biblioteca para siempre">${icon('forever')}Tuyo para siempre</span>`
     : `<span class="tag tag-temp" title="Se puede jugar gratis durante un tiempo, pero no te lo quedas">${icon('clock')}Temporal</span>`;
-  const label = soon ? 'Termina pronto · válido hasta' : 'Válido hasta';
+  const temp = g.kind === 'temp';
+  const label = (soon ? 'Termina pronto · ' : '') + (temp ? 'gratis para jugar hasta' : 'válido hasta');
   const valid = g.endsAt
     ? `<span class="valid-label">${label}</span><time datetime="${g.endsAt}">${esc(fmtDate.format(new Date(g.endsAt)))}${g.endsExact ? '' : ' aprox.'}</time><span class="count" data-ends="${g.endsAt}">${remaining(left)}</span>`
     : `<span class="valid-label">Válido hasta</span><span class="when">Sin fecha de fin</span><span class="count" title="La tienda no indica fecha: suele acabar cuando se agotan las claves">Hasta agotar</span>`;
@@ -405,13 +421,13 @@ function couponHTML(g) {
       <p class="issuer"><i class="sw" aria-hidden="true"></i><span>${esc(storeLine(g))}</span>${isNew(g) ? '<span class="tag tag-new">Nuevo</span>' : ''}${claims ? `<span class="claims" title="Personas que lo han reclamado vía GamerPower">${claims}</span>` : ''}</p>
       <div class="valid">${valid}</div>
       <div class="actions">
-        <a class="btn btn-primary" href="${esc(g.url)}" target="_blank" rel="noopener">Reclamar ${icon('external')}</a>
-        <button type="button" class="btn btn-ghost" data-claim="${esc(g.id)}" title="Marcar como reclamado">${icon('check')}Ya lo tengo</button>
+        <a class="btn btn-primary" href="${esc(g.url)}" target="_blank" rel="noopener">${temp ? 'Jugar gratis' : 'Reclamar'} ${icon('external')}</a>
+        <button type="button" class="btn btn-ghost" data-claim="${esc(g.id)}" title="${temp ? 'Marcar como jugado' : 'Marcar como reclamado'}">${icon('check')}${temp ? 'Ya lo jugué' : 'Ya lo tengo'}</button>
       </div>
     </div>
     ${g.description || steps.length ? `
     <details class="howto">
-      <summary>Cómo reclamarlo<svg aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+      <summary>${temp ? 'Cómo jugarlo' : 'Cómo reclamarlo'}<svg aria-hidden="true"><use href="#i-chevron"/></svg></summary>
       <div class="howto-body">
         ${g.description ? `<p>${esc(g.description)}</p>` : ''}
         ${steps.length ? `<ol>${steps.map((s) => `<li>${esc(s)}</li>`).join('')}</ol>` : ''}
@@ -516,7 +532,7 @@ function renderTimeline() {
     const cls = ['tl-bar', g.endsAt ? '' : 'open', next ? 'next' : '', claimed ? 'claimed' : ''].join(' ');
     let note;
     if (next) note = `empieza en ${remaining(s - now)}`;
-    else if (claimed) note = 'reclamado';
+    else if (claimed) note = g.kind === 'temp' ? 'jugado' : 'reclamado';
     else if (!g.endsAt) note = 'sin fecha de fin';
     else note = isSoon(g) ? `<span class="soon-mark">termina en ${remaining(e - now)}</span>` : `termina en ${remaining(e - now)}`;
     const nowPct = pct(now);
@@ -602,8 +618,13 @@ function renderMine() {
     .sort((a, b) => Date.parse(b[1].endsAt || 0) - Date.parse(a[1].endsAt || 0))
     .slice(0, 24);
 
+  const kept = claimed.filter(([, c]) => !c.temp).length;
+  const played = claimed.length - kept;
+  const parts = [];
+  if (kept) parts.push(`Has reclamado <b>${plural(kept, 'juego', 'juegos')}</b>${saved ? ` y te has ahorrado <b>${money.format(saved)}</b>` : ''}`);
+  if (played) parts.push(`${kept ? 'has jugado' : 'Has jugado'} <b>${plural(played, 'oferta temporal', 'ofertas temporales')}</b>`);
   $('#mine-sub').innerHTML = claimed.length
-    ? `Has reclamado <b>${plural(claimed.length, 'juego', 'juegos')}</b>${saved ? ` y te has ahorrado <b>${money.format(saved)}</b>` : ''}. Se guarda sólo en este navegador.`
+    ? `${parts.join('; ')}. Se guarda sólo en este navegador.`
     : 'Cuando pulses «Ya lo tengo» en un cupón, aparecerá aquí con lo que te has ahorrado.';
 
   const slip = (id, c, missedSlip) => `
@@ -612,7 +633,7 @@ function renderMine() {
       <div>
         <h3>${esc(c.title)}</h3>
         <p>${esc(storeName(c.store))}${c.worth ? ' · ' + money.format(c.worth) : ''}${missedSlip ? ' · ' : ''}${missedSlip ? (c.endsAt ? 'terminó el ' + fmtDay.format(new Date(c.endsAt)) : 'ya no está disponible') : `<span class="nw">${fmtDay.format(new Date(c.claimedAt))}</span>`}</p>
-        <span class="mini-stamp">${missedSlip ? 'Caducado' : 'Canjeado'}</span>
+        <span class="mini-stamp">${missedSlip ? 'Caducado' : c.temp ? 'Jugado' : 'Canjeado'}</span>
       </div>
       ${missedSlip ? '' : `<button type="button" class="btn btn-quiet" data-unclaim="${esc(id)}" title="Quitar de mi cuponera">${icon('undo')}<span class="sr-only">Quitar ${esc(c.title)}</span></button>`}
     </div>`;
@@ -628,7 +649,7 @@ function renderMine() {
 function claim(id, el) {
   const g = state.data.games.find((x) => x.id === id);
   if (!g || state.claimed[id]) return;
-  state.claimed[id] = { title: g.title, store: g.store, worth: g.worth, image: g.image, url: g.url, endsAt: g.endsAt, claimedAt: Date.now() };
+  state.claimed[id] = { title: g.title, store: g.store, temp: g.kind === 'temp', worth: g.kind === 'temp' ? null : g.worth, image: g.image, url: g.url, endsAt: g.endsAt, claimedAt: Date.now() };
   store.set('claimed', state.claimed);
 
   const finish = () => withTransition(() => { renderAll(); });
@@ -643,7 +664,7 @@ function claim(id, el) {
     sc.innerHTML = icon('scissors');
     const st = document.createElement('span');
     st.className = 'stamp';
-    st.textContent = 'Canjeado';
+    st.textContent = g.kind === 'temp' ? 'Jugado' : 'Canjeado';
     st.style.top = perf.offsetTop + 26 + 'px';
     el.append(sc, st);
     el.classList.add('clipping');
@@ -651,7 +672,7 @@ function claim(id, el) {
   } else {
     finish();
   }
-  toast(`«${g.title}» está en tu cuponera.`, { label: 'Deshacer', icon: 'undo', run: () => unclaim(id) });
+  toast(g.kind === 'temp' ? `«${g.title}» marcado como jugado.` : `«${g.title}» está en tu cuponera.`, { label: 'Deshacer', icon: 'undo', run: () => unclaim(id) });
 }
 
 function unclaim(id) {

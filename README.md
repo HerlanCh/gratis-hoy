@@ -21,7 +21,7 @@ La web también funciona **sin `server.js`**: si no encuentra la API, consulta G
 - **Sin conexión:** muestra los últimos datos cargados.
 - **Avisos con la app cerrada:** en Android, con la app instalada, Chrome la revisa en segundo plano varias veces al día (el sistema decide la frecuencia). En iPhone solo avisa con la app abierta.
 
-Diferencias con la versión con servidor: sin la API propia no se puede leer la tienda de Epic (lo impide su CORS), así que la hora de fin de los juegos de Epic es aproximada y no aparece «Próximamente gratis».
+Steam y Epic no dejan que un navegador los consulte directamente (CORS). Por eso GitHub Actions genera cada 2 horas `public/data/free.json` con la hora exacta de Epic, sus próximos juegos gratis y los fines de semana gratis de Steam ([scripts/build-data.js](scripts/build-data.js)); el celular combina esa copia con GamerPower en vivo. GitHub pausa las tareas programadas de un repositorio tras 60 días sin actividad: si pasa, reactívala en la pestaña Actions.
 
 ## Qué muestra
 
@@ -33,7 +33,7 @@ Diferencias con la versión con servidor: sin la API propia no se puede leer la 
 | **Mi cuponera** | Lo que marcaste como «Ya lo tengo», cuánto te has ahorrado y lo que **se te escapó**. |
 
 - **Tuyo para siempre**: lo reclamas una vez y queda en tu biblioteca.
-- **Temporal**: se juega gratis un tiempo (p. ej. fin de semana gratis) pero no te lo quedas.
+- **Temporal**: se juega gratis un tiempo pero no te lo quedas, como los **fines de semana gratis de Steam** (p. ej. Fallout 76). El botón es «Jugar gratis», se marca con «Ya lo jugué» y no suma a lo ahorrado.
 - **Termina pronto** (amarillo): caduca en menos de 48 h.
 - **Hasta agotar**: la tienda no da fecha de fin (suele acabar cuando se agotan las claves).
 
@@ -47,11 +47,12 @@ El botón **Activar avisos** pide permiso de notificaciones. Mientras la página
 
 - [GamerPower API](https://www.gamerpower.com/api-read): regalos de Epic, Steam, GOG, itch.io, IndieGala, Prime, móvil…
 - Epic Games Store (`freeGamesPromotions`): fecha exacta del juego gratis de la semana y del siguiente.
+- Steam (destacados «Free Weekend» de la tienda y sus eventos): fines de semana gratis. Si el juego no publica la fecha, se estima con el horario habitual de Steam (jueves → lunes, 17:00 UTC) y se marca «aprox.».
 - [FreeToGame API](https://www.freetogame.com/api-doc): catálogo free-to-play.
 
 El servidor guarda las respuestas en caché (10 min para ofertas, 6 h para free-to-play) y, si una fuente falla, muestra el resto con un aviso.
 
-La clasificación «temporal» se deduce del texto de la oferta («free weekend», «play for free until…»), así que en algún caso raro podría fallar; el cupón lo indica en «Cómo reclamarlo».
+En GamerPower, la clasificación «temporal» se deduce del texto de la oferta («free weekend», «play for free until…»), así que en algún caso raro podría fallar; el cupón lo indica en «Cómo reclamarlo».
 
 ## Estructura
 
